@@ -67,7 +67,16 @@ export async function mountRouteMap(container, { route, places }) {
     const AMap = await loadAmap(config);
     if (!container.isConnected) return () => {};
     container.innerHTML = '';
-    const map = new AMap.Map(container, { zoom: 12, viewMode: '2D', mapStyle: 'amap://styles/whitesmoke' });
+    const stops = days.flat();
+    const lngs = stops.map(stop => stop.lng);
+    const lats = stops.map(stop => stop.lat);
+    const center = [
+      (Math.min(...lngs) + Math.max(...lngs)) / 2,
+      (Math.min(...lats) + Math.max(...lats)) / 2
+    ];
+    const span = Math.max(Math.max(...lngs) - Math.min(...lngs), Math.max(...lats) - Math.min(...lats));
+    const zoom = span > 0.2 ? 10 : span > 0.08 ? 11 : span > 0.03 ? 12 : 13;
+    const map = new AMap.Map(container, { zoom, center, viewMode: '2D', mapStyle: 'amap://styles/whitesmoke' });
     const info = new AMap.InfoWindow({ offset: new AMap.Pixel(0, -34) });
     const overlays = [];
     for (const day of days) {
@@ -98,7 +107,6 @@ export async function mountRouteMap(container, { route, places }) {
       }
     }
     map.add(overlays);
-    map.setFitView(null, false, [54, 54, 54, 54]);
     container.dataset.mapStatus = 'amap';
     return () => {
       info.close();

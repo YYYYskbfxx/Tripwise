@@ -57,7 +57,7 @@ function syncRouteMap(){
   routeMapContainer=next;
   routeMapDispose?.();routeMapDispose=null;
   const token=++routeMapToken;
-  if(next)import('./route-map.mjs?v=20261217-2').then(async({mountRouteMap})=>{
+  if(next)import('./route-map.mjs?v=20261217-3').then(async({mountRouteMap})=>{
     const dispose=await mountRouteMap(next,{route:state.route,places});
     if(token===routeMapToken&&next.isConnected)routeMapDispose=dispose;else dispose();
   }).catch(()=>{if(next.isConnected)next.innerHTML='<div class="map-empty">地图暂时无法加载，路线列表仍可使用。</div>'});
