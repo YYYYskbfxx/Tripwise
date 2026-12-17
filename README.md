@@ -2,11 +2,11 @@
 
 # Tripwise 途序｜旅行路线规划与行中 Plan B 交互原型
 
-**Tripwise（途序）** 是一个面向自由行用户的旅行路线规划与行中调整交互原型。项目把收藏地点优先级、旅行偏好、每日路线排程和突发变化后的 Plan B 放进同一条流程，帮助用户比较“保留原地点、替换相近体验、减少一站”三种选择的取舍。
+<strong>Tripwise（途序）</strong> 是一个面向自由行用户的旅行路线规划与行中调整交互原型。项目把收藏地点优先级、旅行偏好、每日路线排程和突发变化后的 Plan B 放进同一条流程，帮助用户比较“保留原地点、替换相近体验、减少一站”三种选择的取舍。
 
-**English:** Tripwise is an interactive travel itinerary planning and in-trip Plan B prototype. It combines saved-place priorities, travel preferences, rule-based daily routes, user-confirmed itinerary changes, and browser-local persistence. The current demo uses simulated places and events, not live maps, traffic, weather, or booking data.
+<strong>English:</strong> Tripwise is an interactive travel itinerary planning and in-trip Plan B prototype. It combines saved-place priorities, travel preferences, rule-based daily routes, user-confirmed itinerary changes, and browser-local persistence. The current demo uses simulated places and events, not live maps, traffic, weather, or booking data.
 
-**[直接体验 Tripwise](https://yyyyskbfxx.github.io/Tripwise/)** · **[阅读产品案例](https://yyyyskbfxx.github.io/AI-Demo/travel-project.html)** · **[查看路线与 Plan B 代码](travel.js)**
+<strong>[直接体验 Tripwise](https://yyyyskbfxx.github.io/Tripwise/)</strong> · <strong>[阅读产品案例](https://yyyyskbfxx.github.io/AI-Demo/travel-project.html)</strong> · <strong>[查看路线与 Plan B 代码](travel.js)</strong>
 
 > 项目状态：规则驱动的旅行产品交互原型，不是实时旅行服务平台。README 更新于 2026-12-17。
 
@@ -23,12 +23,18 @@
 | 数据范围 | 预置地点、示意位置、估算时间及模拟天气/人流/交通事件 |
 | 本地保存 | 当前浏览器 `localStorage`，刷新后保留，可一键重置 |
 
+## Three.js 动态路线场景
+
+首页使用本地打包的 Three.js 0.187.0 绘制 3D 旅行曲线、站点、脉冲圆环和沿线移动的旅行者。场景支持指针视差，离开首页时释放渲染器，避免在路线编辑和 Plan B 页面持续占用资源。
+
+场景遵循 `prefers-reduced-motion`，WebGL 或 ES Module 不可用时自动隐藏，路线生成和本地保存仍可独立运行。Three.js MIT 许可证见 [`vendor/THREE-LICENSE.txt`](vendor/THREE-LICENSE.txt)。
+
 ## Tripwise 解决什么问题
 
 旅行规划不只是把地点按距离连接起来。用户还需要决定哪些地点必须保留、每天安排多少站，以及延误或天气变化后愿意牺牲什么。Tripwise 将这些判断拆成两个连续阶段：
 
-1. **旅行前：**从收藏地点中标记“必去、想去、顺路”，设置天数、开始时间、交通方式、旅行节奏和主题偏好，再生成按天排列的路线。
-2. **旅行中：**记录当前站完成状态或延长停留，模拟天气、人流、交通和延误事件，比较不同 Plan B 保留了什么、牺牲了什么，再由用户确认调整。
+1. <strong>旅行前：</strong>从收藏地点中标记“必去、想去、顺路”，设置天数、开始时间、交通方式、旅行节奏和主题偏好，再生成按天排列的路线。
+2. <strong>旅行中：</strong>记录当前站完成状态或延长停留，模拟天气、人流、交通和延误事件，比较不同 Plan B 保留了什么、牺牲了什么，再由用户确认调整。
 
 ## 核心功能与规则
 
@@ -41,7 +47,7 @@
 
 ### 规则驱动的每日路线
 
-当前版本**不调用大模型**。`travel.js` 使用明确的 JavaScript 规则：优先保留高优先级地点，让主题偏好参与同等级排序，尽量串联示意距离较近的地点，并按每日节奏控制站点数量。餐厅会尽量安排在较合适的顺序位置，时间和路程均为演示估算。
+当前版本<strong>不调用大模型</strong>。`travel.js` 使用明确的 JavaScript 规则：优先保留高优先级地点，让主题偏好参与同等级排序，尽量串联示意距离较近的地点，并按每日节奏控制站点数量。餐厅会尽量安排在较合适的顺序位置，时间和路程均为演示估算。
 
 用户可以查看每日站点、预计到达时间、停留和路程，也可以锁定地点、移出地点或按当前偏好重新生成。
 
@@ -90,13 +96,16 @@
 
 项目不需要安装依赖、执行构建或配置 API Key。
 
-- **在线体验：**打开 [Tripwise GitHub Pages](https://yyyyskbfxx.github.io/Tripwise/)。
-- **本地体验：**克隆仓库后直接用浏览器打开 `index.html`。
+- <strong>在线体验：</strong>打开 [Tripwise GitHub Pages](https://yyyyskbfxx.github.io/Tripwise/)。
+- <strong>本地体验：</strong>克隆仓库后直接用浏览器打开 `index.html` 可运行核心功能；通过本地静态服务器访问时可同时启用 Three.js 场景。
 
 ```bash
 git clone https://github.com/YYYYskbfxx/Tripwise.git
 cd Tripwise
+python3 -m http.server 8000
 ```
+
+动态场景地址为 `http://127.0.0.1:8000`。
 
 核心文件：
 
