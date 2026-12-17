@@ -46,7 +46,7 @@ function syncTripScene(){
   tripSceneContainer=next;
   tripSceneDispose?.();tripSceneDispose=null;
   const token=++tripSceneToken;
-  if(next)import('./travel-scene.mjs').then(({mountTripScene})=>{
+  if(next)import('./travel-scene.mjs?v=20261217-2').then(({mountTripScene})=>{
     if(token===tripSceneToken&&next.isConnected)tripSceneDispose=mountTripScene(next);
   }).catch(()=>{if(next.isConnected)next.hidden=true});
 }
@@ -57,7 +57,7 @@ function syncRouteMap(){
   routeMapContainer=next;
   routeMapDispose?.();routeMapDispose=null;
   const token=++routeMapToken;
-  if(next)import('./route-map.mjs').then(async({mountRouteMap})=>{
+  if(next)import('./route-map.mjs?v=20261217-2').then(async({mountRouteMap})=>{
     const dispose=await mountRouteMap(next,{route:state.route,places});
     if(token===routeMapToken&&next.isConnected)routeMapDispose=dispose;else dispose();
   }).catch(()=>{if(next.isConnected)next.innerHTML='<div class="map-empty">地图暂时无法加载，路线列表仍可使用。</div>'});
