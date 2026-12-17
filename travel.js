@@ -27,7 +27,12 @@ function restore(){
   try{
     const backup=JSON.parse(localStorage.getItem(STORE));
     if(backup?.version!==1||!backup.state||!Array.isArray(backup.state.route)||!Array.isArray(backup.state.history)||!Array.isArray(backup.state.locked))return;
-    for(const city of Object.keys(cityPlaces)){if(Array.isArray(backup.placesByCity?.[city]))cityPlaces[city]=backup.placesByCity[city]}
+    for(const city of Object.keys(cityPlaces)){
+      const savedPlaces=backup.placesByCity?.[city];if(!Array.isArray(savedPlaces))continue;
+      const defaults=cityPlaces[city];
+      const merged=defaults.map(place=>{const saved=savedPlaces.find(item=>item.id===place.id);return {...place,...saved,lng:Number.isFinite(saved?.lng)?saved.lng:place.lng,lat:Number.isFinite(saved?.lat)?saved.lat:place.lat}});
+      cityPlaces[city]=[...merged,...savedPlaces.filter(saved=>!defaults.some(place=>place.id===saved.id))];
+    }
     Object.assign(state,backup.state,{locked:new Set(backup.state.locked)});
     if(!cityPlaces[state.city])state.city='西安';
     if(!Number.isInteger(state.page)||state.page<-1||state.page>4)state.page=-1;

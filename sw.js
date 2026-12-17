@@ -1,4 +1,4 @@
-const CACHE = 'tripwise-app-v2';
+const CACHE = 'tripwise-app-v3';
 const APP_SHELL = [
   './',
   './index.html',
