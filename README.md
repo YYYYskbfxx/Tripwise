@@ -78,6 +78,27 @@
 
 DeepSeek Agent 和高德在线地图需要网络及相应配置，离线时不会伪造模型或地图结果。
 
+## 原生 iOS App
+
+`ios/` 提供 iOS 17+ 原生 SwiftUI 工程，包含城市与偏好选择、候选地点、规则路线、DeepSeek Agent、MapKit 按天连线、每日行程和 UserDefaults 本地保存。iOS 版当前使用系统 MapKit，不等同于已经接入高德 iOS SDK。
+
+- <strong>Bundle ID：</strong>`com.yyyyskbfxx.tripwise`
+- <strong>Apple Team ID：</strong>`MUYF8YR5QR`（沿用本机现有 iOS 项目签名配置）
+- <strong>项目文件：</strong>`ios/Tripwise.xcodeproj`
+- <strong>生成配置：</strong>`ios/project.yml`（可使用 XcodeGen 重新生成）
+
+先在仓库根目录按 DeepSeek 配置启动 `npm start`，再用 Xcode 打开 `ios/Tripwise.xcodeproj` 运行到模拟器。模拟器通过 `http://127.0.0.1:8000/api/travel-agent` 调用同一套 Node Agent；真机调试时需改为电脑的局域网地址，并同步调整 `RouteViewModel.swift` 与 `Info.plist` 的本地网络配置。
+
+也可以使用命令行构建：
+
+```bash
+cd ios
+xcodegen generate
+xcodebuild -project Tripwise.xcodeproj -scheme Tripwise -destination 'generic/platform=iOS Simulator' -configuration Debug CODE_SIGNING_ALLOWED=NO build
+```
+
+Bundle ID 不是安全码。高德 iOS SDK 的 Key 或安全密钥需要在高德账号中创建；Apple 签名证书、Provisioning Profile 和 App Store Connect 凭证也需要由对应 Apple 开发者账号生成，不能从 Bundle ID 推导。
+
 ## 页面展示
 
 以下为同尺寸手机视口截图，点击图片可查看完整页面。

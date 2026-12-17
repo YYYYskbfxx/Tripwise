@@ -1,0 +1,17 @@
+name: Tripwise
+options:
+  bundleIdPrefix: com.yyyyskbfxx
+targets:
+  Tripwise:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Tripwise
+    settings:
+      base:
+        DEVELOPMENT_TEAM: MUYF8YR5QR
+        PRODUCT_BUNDLE_IDENTIFIER: com.yyyyskbfxx.tripwise
+        INFOPLIST_FILE: Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.9"
