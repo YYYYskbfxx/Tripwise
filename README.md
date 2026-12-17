@@ -1,8 +1,10 @@
+<p align="center"><img src="images/tripwise/icon.svg" alt="Tripwise 途序品牌图标" width="72"></p>
+
 # Tripwise 途序｜旅行路线规划与行中 Plan B 交互原型
 
 **Tripwise（途序）** 是一个面向自由行用户的旅行路线规划与行中调整交互原型。项目把收藏地点优先级、旅行偏好、每日路线排程和突发变化后的 Plan B 放进同一条流程，帮助用户比较“保留原地点、替换相近体验、减少一站”三种选择的取舍。
 
-**English:** Tripwise is an interactive travel itinerary planning and in-trip Plan B prototype. It combines saved-place priorities, travel preferences, rule-based daily routes, and user-confirmed itinerary changes. The current demo uses simulated places and events, not live maps, traffic, weather, or booking data.
+**English:** Tripwise is an interactive travel itinerary planning and in-trip Plan B prototype. It combines saved-place priorities, travel preferences, rule-based daily routes, user-confirmed itinerary changes, and browser-local persistence. The current demo uses simulated places and events, not live maps, traffic, weather, or booking data.
 
 **[直接体验 Tripwise](https://yyyyskbfxx.github.io/Tripwise/)** · **[阅读产品案例](https://yyyyskbfxx.github.io/AI-Demo/travel-project.html)** · **[查看路线与 Plan B 代码](travel.js)**
 
@@ -19,7 +21,7 @@
 | 路线逻辑 | 根据地点优先级、主题偏好、示意区域距离、交通偏好和每日节奏进行规则排程 |
 | 调整方式 | 保留顺延、相近替换、减少一站，用户确认后才应用 |
 | 数据范围 | 预置地点、示意位置、估算时间及模拟天气/人流/交通事件 |
-| 历史保存 | 仅当前页面会话，刷新后重置 |
+| 本地保存 | 当前浏览器 `localStorage`，刷新后保留，可一键重置 |
 
 ## Tripwise 解决什么问题
 
@@ -51,6 +53,10 @@
 - 比较保留原地点、换相近体验和减少一站的影响。
 - 必去或已锁定地点会优先提示保留方案，但任何调整都需用户确认。
 
+### 本地保存与重置
+
+收藏修改、城市与偏好、当前路线、行中进度和历史路线会保存到当前浏览器的 `localStorage`。刷新后可以继续上次状态；首页“重置本地记录”会在确认后删除这些本机数据并恢复初始演示。
+
 ## 页面展示
 
 以下为同尺寸手机视口截图，点击图片可查看完整页面。
@@ -58,7 +64,7 @@
 ### 开始规划与选择地点
 
 <p align="center">
-<a href="images/tripwise/home.png"><img src="images/tripwise/previews/home.png" alt="Tripwise 途序首页提供新旅行规划和本次会话历史路线入口" width="270"></a>&nbsp;&nbsp;
+<a href="images/tripwise/home.png"><img src="images/tripwise/previews/home.png" alt="Tripwise 途序首页提供新旅行规划和本地历史路线入口" width="270"></a>&nbsp;&nbsp;
 <a href="images/tripwise/places.png"><img src="images/tripwise/previews/places.png" alt="Tripwise 途序地点页用于选择城市、收藏地点和想去优先级" width="270"></a>
 </p>
 
@@ -104,7 +110,7 @@ cd Tripwise
 - 路程、到达时间和停留时间是估算值，地点实际营业、预约和路况未核验。
 - 天气、人流、交通和延误为模拟事件，未接入实时地图、交通、天气或预订服务。
 - 路线未经过真实出行验证，不应作为实际旅行安全或可达性的唯一依据。
-- 历史路线仅保留在当前页面会话中，刷新后重置；没有账号、云同步或多人协作。
+- 收藏、路线和历史只保存在当前浏览器，不上传服务器；没有账号、云同步或多人协作。清除站点数据或使用“重置本地记录”会删除本机演示数据。
 
 ## 常见问题 FAQ
 
@@ -122,7 +128,7 @@ cd Tripwise
 
 ### 刷新页面后历史路线还在吗？
 
-不在。历史路线只保存在当前页面会话内，刷新后恢复为初始演示状态。
+在。收藏修改、当前路线和历史记录会保存在当前浏览器中，刷新后可继续。若需恢复初始状态，可在首页确认“重置本地记录”。
 
 ## 相关项目
 
