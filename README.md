@@ -1,14 +1,14 @@
 <p align="center"><img src="images/tripwise/icon.svg" alt="Tripwise 途序品牌图标" width="72"></p>
 
-# Tripwise 途序｜旅行路线规划与行中 Plan B 交互原型
+# Tripwise 途序｜AI 旅行路线、地图与行中 Plan B App
 
-<strong>Tripwise（途序）</strong> 是一个面向自由行用户的旅行路线规划与行中调整交互原型。项目把收藏地点优先级、旅行偏好、每日路线排程和突发变化后的 Plan B 放进同一条流程，帮助用户比较“保留原地点、替换相近体验、减少一站”三种选择的取舍。
+<strong>Tripwise（途序）</strong> 是一个面向自由行用户的可安装旅行规划 App（PWA）。项目结合收藏地点优先级、旅行偏好、DeepSeek V4.1 Flash 路线 Agent、按天连接的地图路线和行中 Plan B，帮助用户生成符合节奏的路线，并在变化发生时比较保留、替换或减少一站的取舍。
 
-<strong>English:</strong> Tripwise is an interactive travel itinerary planning and in-trip Plan B prototype. It combines saved-place priorities, travel preferences, rule-based daily routes, user-confirmed itinerary changes, and browser-local persistence. The current demo uses simulated places and events, not live maps, traffic, weather, or booking data.
+<strong>English:</strong> Tripwise is an installable AI travel-planning PWA with DeepSeek V4.1 Flash route generation, optional AMap integration, day-by-day route polylines, user-confirmed Plan B changes, offline fallbacks, and browser-local persistence. Live maps require a user-provided AMap Web JS API key; simulated events are not real-time traffic or weather reports.
 
 <strong>[直接体验 Tripwise](https://yyyyskbfxx.github.io/Tripwise/)</strong> · <strong>[阅读产品案例](https://yyyyskbfxx.github.io/AI-Demo/travel-project.html)</strong> · <strong>[查看路线与 Plan B 代码](travel.js)</strong>
 
-> 项目状态：规则驱动的旅行产品交互原型，不是实时旅行服务平台。README 更新于 2026-12-17。
+> 项目状态：规则与 DeepSeek Agent 双路线生成的旅行规划 App 原型，不是实时旅行服务平台。README 更新于 2026-12-17。
 
 ## 项目概览
 
@@ -16,11 +16,12 @@
 | --- | --- |
 | 目标用户 | 收藏了许多地点、但难以安排路线和应对行中变化的自由行用户 |
 | 示例城市 | 西安、成都 |
-| 核心功能 | 地点优先级、偏好设置、每日路线、行中进度、Plan B 对比 |
-| 技术栈 | 原生 HTML、CSS、JavaScript，无需构建或模型 API |
-| 路线逻辑 | 根据地点优先级、主题偏好、示意区域距离、交通偏好和每日节奏进行规则排程 |
+| 核心功能 | DeepSeek 路线 Agent、规则路线、地图连线、行中进度、Plan B、PWA 安装 |
+| 技术栈 | 原生 HTML、CSS、JavaScript、Node.js 18+、Three.js、PWA |
+| 路线逻辑 | 规则排程或 DeepSeek V4.1 Flash 生成，服务端校验地点与时间 |
+| 地图 | 高德 JS API 交互地图；无 Key 时使用真实经纬度 SVG 降级图 |
 | 调整方式 | 保留顺延、相近替换、减少一站，用户确认后才应用 |
-| 数据范围 | 预置地点、示意位置、估算时间及模拟天气/人流/交通事件 |
+| 数据范围 | 西安与成都的维护坐标、估算时间及模拟天气/人流/交通事件 |
 | 本地保存 | 当前浏览器 `localStorage`，刷新后保留，可一键重置 |
 
 ## Three.js 动态路线场景
@@ -45,11 +46,13 @@
 - 选择松弛、适中或充实的节奏，以及美食、经典景点或兼顾体验的主题。
 - 设置变化发生时“尽量保留、灵活替换、每次再选”的默认倾向。
 
-### 规则驱动的每日路线
+### 规则与 Agent 双路线生成
 
-当前版本<strong>不调用大模型</strong>。`travel.js` 使用明确的 JavaScript 规则：优先保留高优先级地点，让主题偏好参与同等级排序，尽量串联示意距离较近的地点，并按每日节奏控制站点数量。餐厅会尽量安排在较合适的顺序位置，时间和路程均为演示估算。
+<strong>规则路线：</strong>`travel.js` 优先保留高优先级地点，让主题偏好参与同等级排序，尽量串联邻近地点，并按每日节奏控制站点数量。即使不配置任何 API，也能完整使用。
 
-用户可以查看每日站点、预计到达时间、停留和路程，也可以锁定地点、移出地点或按当前偏好重新生成。
+<strong>DeepSeek Agent 路线：</strong>本地 Node 服务将城市、天数、节奏、主题、交通方式和候选地点发送给 DeepSeek V4.1 Flash（官方模型 ID：`deepseek-flash`）。Agent 只能从候选地点中选择，服务端随后检查天数、每日站点数、未知或重复 ID，并根据经纬度重新计算站点顺序时间。模型不可用时自动回退到规则路线。
+
+用户可以查看每日站点、预计到达时间、停留和路程，也可以锁定地点、移出地点或重新生成。Agent 的路线策略和每日主题会显示在路线页。
 
 ### 行中进度与 Plan B
 
@@ -62,6 +65,18 @@
 ### 本地保存与重置
 
 收藏修改、城市与偏好、当前路线、行中进度和历史路线会保存到当前浏览器的 `localStorage`。刷新后可以继续上次状态；首页“重置本地记录”会在确认后删除这些本机数据并恢复初始演示。
+
+### 高德地图与按天连线
+
+西安和成都的候选地点维护 `lng`、`lat` 经纬度。路线页按 Day 1、Day 2 等分组，用不同颜色连接当天站点，编号表示当天顺序。配置高德 Web 端 JS API 后显示可缩放地图、站点信息窗和路线方向；未配置或加载失败时显示同坐标的 SVG 示意图，路线编辑不受影响。
+
+地图坐标用于原型展示，部分餐饮和备选地点为近似位置，正式使用前应通过高德 POI 数据复核。地图连线表示游览顺序，不等于实时导航路径。
+
+### 可安装 App 与离线模式
+
+`manifest.webmanifest` 提供 Tripwise 名称、独立窗口、主题色和 192/512 像素图标。支持的浏览器可将 Tripwise 添加到主屏幕。Service Worker 缓存应用壳和 Three.js 资源，断网时仍可打开 App、编辑路线、查看历史和使用坐标降级图。
+
+DeepSeek Agent 和高德在线地图需要网络及相应配置，离线时不会伪造模型或地图结果。
 
 ## 页面展示
 
@@ -94,42 +109,75 @@
 
 ## 本地运行与在线体验
 
-项目不需要安装依赖、执行构建或配置 API Key。
-
-- <strong>在线体验：</strong>打开 [Tripwise GitHub Pages](https://yyyyskbfxx.github.io/Tripwise/)。
-- <strong>本地体验：</strong>克隆仓库后直接用浏览器打开 `index.html` 可运行核心功能；通过本地静态服务器访问时可同时启用 Three.js 场景。
+- <strong>在线体验：</strong>打开 [Tripwise GitHub Pages](https://yyyyskbfxx.github.io/Tripwise/)。静态托管提供规则路线、坐标降级图和 PWA；DeepSeek Agent 需要另行部署 Node 服务。
+- <strong>本地体验：</strong>使用 Node.js 18 或更高版本，无需执行 `npm install`。
 
 ```bash
 git clone https://github.com/YYYYskbfxx/Tripwise.git
 cd Tripwise
-python3 -m http.server 8000
+cp .env.example .env
+npm start
 ```
 
-动态场景地址为 `http://127.0.0.1:8000`。
+打开 `http://127.0.0.1:8000`。Windows 用户可手动复制 `.env.example` 为 `.env`。
+
+### 配置 DeepSeek Agent
+
+在本地 `.env` 中填写：
+
+```dotenv
+DEEPSEEK_API_KEY=你的_DeepSeek_API_Key
+DEEPSEEK_BASE_URL=https://api.deepseek.com
+DEEPSEEK_MODEL=deepseek-flash
+PORT=8000
+HOST=127.0.0.1
+```
+
+`.env` 已被 `.gitignore` 排除。不要把 Key 写入前端文件、提交到 GitHub 或放入公开消息。公开部署 Node 服务时还应设置访问控制、请求限流和模型用量上限。
+
+### 配置高德地图
+
+在高德开放平台创建 <strong>Web 端（JS API）</strong> Key，将 `127.0.0.1`、`localhost` 和实际部署域名加入允许列表，然后编辑 [`amap-config.js`](amap-config.js)：
+
+```js
+export default {
+  key: '你的高德_JS_API_Key',
+  securityJsCode: '你的高德安全密钥'
+};
+```
+
+该配置由浏览器加载，适合配合域名限制和额度控制使用，不应把它当作服务端秘密。未填写时自动使用坐标降级图。
 
 核心文件：
 
-- [`index.html`](index.html)：应用容器与页面入口。
-- [`travel.js`](travel.js)：演示地点、偏好权重、路线生成、行中状态和 Plan B 逻辑。
-- [`travel.css`](travel.css)：移动端界面、路线时间线和方案对比样式。
+- [`travel.js`](travel.js)：地点、规则路线、Agent 前端、行中状态与本地持久化。
+- [`server.mjs`](server.mjs)：静态服务和 Agent API。
+- [`travel-agent.mjs`](travel-agent.mjs)：DeepSeek 调用、结果校验与时间计算。
+- [`route-map.mjs`](route-map.mjs)：高德地图、按天连线和 SVG 降级图。
+- [`travel-scene.mjs`](travel-scene.mjs)：首页 Three.js 动态路线。
+- [`manifest.webmanifest`](manifest.webmanifest) 与 [`sw.js`](sw.js)：PWA 安装和离线应用壳。
 
 ## 数据与能力边界
 
-- 地点位置是示意坐标，不是实际地理坐标；地图为路线示意图。
-- 路程、到达时间和停留时间是估算值，地点实际营业、预约和路况未核验。
-- 天气、人流、交通和延误为模拟事件，未接入实时地图、交通、天气或预订服务。
-- 路线未经过真实出行验证，不应作为实际旅行安全或可达性的唯一依据。
+- 地点使用维护的经纬度，部分餐饮与备选地点为近似坐标，需通过高德 POI 数据进一步复核。
+- 地图连线表示游览顺序，不是实时导航；路程、到达时间和停留时间仍为估算值。
+- 天气、人流、交通和延误为模拟事件，未接入实时天气、路况、开放时间或预订服务。
+- Agent 输出会经过服务端结构与地点校验，但路线未经过真实出行验证，不应作为实际旅行安全或可达性的唯一依据。
 - 收藏、路线和历史只保存在当前浏览器，不上传服务器；没有账号、云同步或多人协作。清除站点数据或使用“重置本地记录”会删除本机演示数据。
 
 ## 常见问题 FAQ
 
 ### Tripwise 是 AI 旅行规划助手吗？
 
-当前版本不调用大模型。路线和 Plan B 由可检查的 JavaScript 规则生成，重点展示偏好如何影响排程与调整，而不是模拟实时 AI 推荐。
+是，但采用双模式。配置 DeepSeek 后可由 V4.1 Flash Agent 生成路线，服务端会校验结果；没有模型配置时仍可使用可检查的 JavaScript 规则路线，不会伪造 AI 输出。
 
 ### Tripwise 使用真实地图、天气或路况吗？
 
-没有。所有地点位置、时间和突发事件都是演示数据。真实产品需要接入地图、交通、天气、开放时间和预约数据，并重新验证路线。
+配置高德 JS API 后显示真实交互地图，未配置时显示经纬度坐标图。天气、人流、交通和延误仍是模拟事件，路线连线也不等于实时导航。
+
+### Tripwise 可以安装到手机主屏幕吗？
+
+可以。通过 HTTPS 或本地服务打开后，支持的浏览器会提供“安装 App”或“添加到主屏幕”。安装后可独立窗口运行，离线时使用本地路线与坐标降级图。
 
 ### 修改 Plan B 后会自动覆盖整个行程吗？
 
