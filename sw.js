@@ -1,11 +1,11 @@
-const CACHE = 'tripwise-app-v4';
+const CACHE = 'tripwise-app-v5';
 const APP_SHELL = [
   './',
   './index.html',
-  './travel.css?v=20261217-2',
-  './travel.js?v=20261217-3',
+  './travel.css?v=20261218-1',
+  './travel.js?v=20261218-1',
   './travel-scene.mjs?v=20261217-2',
-  './route-map.mjs?v=20261217-3',
+  './route-map.mjs?v=20261218-1',
   './amap-config.js',
   './manifest.webmanifest',
   './vendor/three.module.js',

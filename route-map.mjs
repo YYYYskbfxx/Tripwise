@@ -33,7 +33,7 @@ function renderFallback(container, days, reason) {
   const y = stop => height - padding - (maxLat === minLat ? (height - padding * 2) / 2 : (stop.lat - minLat) / (maxLat - minLat) * (height - padding * 2));
   const paths = days.filter(day => day.length).map(day => {
     const points = day.map(stop => `${x(stop).toFixed(1)},${y(stop).toFixed(1)}`).join(' ');
-    return `<polyline points="${points}" fill="none" stroke="${day[0].color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/>`;
+    return `<polyline class="geo-route" style="animation-delay:${day[0].day * 0.12}s" points="${points}" fill="none" stroke="${day[0].color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/>`;
   }).join('');
   const markers = stops.map(stop => `<g><circle cx="${x(stop)}" cy="${y(stop)}" r="13" fill="${stop.color}"/><text x="${x(stop)}" y="${y(stop) + 4}" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">${stop.stop}</text><title>Day ${stop.day} · ${esc(stop.name)}</title></g>`).join('');
   container.innerHTML = `<svg class="geo-fallback" viewBox="0 0 ${width} ${height}" role="img" aria-label="按真实经纬度排列的旅行路线示意图">${paths}${markers}</svg><div class="map-status">${esc(reason)} · 站点编号按每天顺序排列</div>`;
@@ -96,7 +96,7 @@ export async function mountRouteMap(container, { route, places }) {
         const marker = new AMap.Marker({
           position: [stop.lng, stop.lat],
           title: stop.name,
-          content: `<div class="trip-map-marker" style="background:${stop.color}">${stop.stop}</div>`,
+          content: `<div class="trip-map-marker" style="background:${stop.color};animation-delay:${(stop.day - 1) * 0.12 + stop.stop * 0.07}s">${stop.stop}</div>`,
           offset: new AMap.Pixel(-15, -15)
         });
         marker.on('click', () => {

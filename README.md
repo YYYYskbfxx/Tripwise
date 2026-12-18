@@ -8,7 +8,7 @@
 
 <strong>[直接体验 Tripwise](https://yyyyskbfxx.github.io/Tripwise/)</strong> · <strong>[阅读产品案例](https://yyyyskbfxx.github.io/AI-Demo/travel-project.html)</strong> · <strong>[查看路线与 Plan B 代码](travel.js)</strong>
 
-> 项目状态：规则与 DeepSeek Agent 双路线生成的旅行规划 App 原型，不是实时旅行服务平台。README 更新于 2026-12-17。
+> 项目状态：规则与 DeepSeek Agent 双路线生成的旅行规划 App 原型，不是实时旅行服务平台。README 更新于 2026-12-18。
 
 ## 项目概览
 
@@ -29,6 +29,8 @@
 首页使用本地打包的 Three.js 0.187.0 绘制 3D 旅行曲线、站点、脉冲圆环和沿线移动的旅行者。场景支持指针视差，离开首页时释放渲染器，避免在路线编辑和 Plan B 页面持续占用资源。
 
 场景遵循 `prefers-reduced-motion`，WebGL 或 ES Module 不可用时自动隐藏，路线生成和本地保存仍可独立运行。Three.js MIT 许可证见 [`vendor/THREE-LICENSE.txt`](vendor/THREE-LICENSE.txt)。
+
+界面同时使用暖白、鼠尾草绿和橙色视觉系统，加入页面转场、卡片悬浮、按钮反馈、Agent 加载、地图标记入场和 SVG 路线绘制动效。同页编辑不会重复播放页面转场，减少动态效果设置会同时关闭这些 CSS 动画。
 
 ## Tripwise 解决什么问题
 
