@@ -160,16 +160,18 @@ HOST=127.0.0.1
 
 ### 配置高德地图
 
-在高德开放平台创建 <strong>Web 端（JS API）</strong> Key，将 `127.0.0.1`、`localhost` 和实际部署域名加入允许列表，然后编辑 [`amap-config.js`](amap-config.js)：
+GitHub Pages 公开演示默认保持 [`amap-config.js`](amap-config.js) 为空，无需申请或填写密钥，使用真实经纬度 SVG 示意图；路线和 Plan B 功能不受影响。
 
 ```js
 export default {
-  key: '你的高德_JS_API_Key',
-  securityJsCode: '你的高德安全密钥'
+  key: '',
+  securityJsCode: ''
 };
 ```
 
-该配置由浏览器加载，适合配合域名限制和额度控制使用，不应把它当作服务端秘密。未填写时自动使用坐标降级图。
+如需在本地开发环境测试高德交互地图，可在高德控制台创建 Web 端（JS API）Key，设置域名白名单，并仅在本地临时配置；不要提交包含真实安全密钥的文件。部署真实地图时，参考[高德官方安全密钥文档](https://lbs.amap.com/api/javascript-api-v2/guide/abc/jscode)，将安全密钥保存在服务端，通过代理转发并相应调整地图加载配置。纯静态 GitHub Pages 不提供服务端代理。
+
+如果旧密钥曾被公开，请在高德控制台检查使用情况并更换或停用旧密钥；仅清空仓库文件不会使旧密钥失效。
 
 核心文件：
 
