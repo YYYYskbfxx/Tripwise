@@ -1,4 +1,4 @@
-const CACHE = 'tripwise-app-v5';
+const CACHE = 'tripwise-app-v6';
 const APP_SHELL = [
   './',
   './index.html',
@@ -6,7 +6,7 @@ const APP_SHELL = [
   './travel.js?v=20261218-1',
   './travel-scene.mjs?v=20261217-2',
   './route-map.mjs?v=20261218-1',
-  './amap-config.js',
+  new Request('./amap-config.js', { cache: 'reload' }),
   './manifest.webmanifest',
   './vendor/three.module.js',
   './vendor/three.core.js',
