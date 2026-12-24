@@ -1,4 +1,6 @@
+// Public demo: leave blank to use the built-in SVG route map.
+// Never commit a real AMap securityJsCode to a public repository.
 export default {
-  key: 'a98baea1b275ff243404688463680e97',
-  securityJsCode: 'fb1a3ba0de5964d210489c98232caf8a'
+  key: '',
+  securityJsCode: ''
 };
